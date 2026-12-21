@@ -2,6 +2,164 @@
   "columns": {
     "Backlog": [
       {
+        "id": "LOCAL-00004",
+        "title": "bgm",
+        "description": "",
+        "priority": "",
+        "created": "2026-05-13 20:24",
+        "due": "",
+        "completed_at": null,
+        "collapsed": false,
+        "children": []
+      },
+      {
+        "id": "LOCAL-00015",
+        "title": "traditional main menu",
+        "description": "",
+        "priority": "",
+        "created": "2026-05-17 21:49",
+        "due": "",
+        "completed_at": null,
+        "collapsed": false,
+        "children": [
+          {
+            "id": "LOCAL-00027",
+            "title": "Play Online",
+            "description": "",
+            "priority": "",
+            "created": "2026-05-17 21:54",
+            "due": "",
+            "completed_at": null,
+            "collapsed": false,
+            "children": []
+          },
+          {
+            "id": "LOCAL-00016",
+            "title": "True Solo",
+            "description": "",
+            "priority": "",
+            "created": "2026-05-17 21:50",
+            "due": "",
+            "completed_at": null,
+            "collapsed": false,
+            "children": []
+          },
+          {
+            "id": "LOCAL-00017",
+            "title": "1 v 1 Duels",
+            "description": "",
+            "priority": "",
+            "created": "2026-05-17 21:50",
+            "due": "",
+            "completed_at": null,
+            "collapsed": false,
+            "children": []
+          },
+          {
+            "id": "LOCAL-00018",
+            "title": "2 v 2 Duos",
+            "description": "",
+            "priority": "",
+            "created": "2026-05-17 21:50",
+            "due": "",
+            "completed_at": null,
+            "collapsed": false,
+            "children": []
+          },
+          {
+            "id": "LOCAL-00019",
+            "title": "3 v 3 Teams",
+            "description": "",
+            "priority": "",
+            "created": "2026-05-17 21:50",
+            "due": "",
+            "completed_at": null,
+            "collapsed": false,
+            "children": []
+          },
+          {
+            "id": "LOCAL-00020",
+            "title": "Options",
+            "description": "",
+            "priority": "",
+            "created": "2026-05-17 21:51",
+            "due": "",
+            "completed_at": null,
+            "collapsed": false,
+            "children": [
+              {
+                "id": "LOCAL-00021",
+                "title": "Main Volume",
+                "description": "",
+                "priority": "",
+                "created": "2026-05-17 21:51",
+                "due": "",
+                "completed_at": null,
+                "collapsed": false,
+                "children": []
+              },
+              {
+                "id": "LOCAL-00022",
+                "title": "Player Volume",
+                "description": "",
+                "priority": "",
+                "created": "2026-05-17 21:51",
+                "due": "",
+                "completed_at": null,
+                "collapsed": false,
+                "children": []
+              },
+              {
+                "id": "LOCAL-00023",
+                "title": "BGM Volume",
+                "description": "",
+                "priority": "",
+                "created": "2026-05-17 21:52",
+                "due": "",
+                "completed_at": null,
+                "collapsed": false,
+                "children": []
+              },
+              {
+                "id": "LOCAL-00024",
+                "title": "Ball Volume",
+                "description": "",
+                "priority": "",
+                "created": "2026-05-17 21:52",
+                "due": "",
+                "completed_at": null,
+                "collapsed": false,
+                "children": []
+              },
+              {
+                "id": "LOCAL-00025",
+                "title": "Menu Wizard (Selector) Color",
+                "description": "",
+                "priority": "",
+                "created": "2026-05-17 21:53",
+                "due": "",
+                "completed_at": null,
+                "collapsed": false,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LOCAL-00026",
+        "title": "Character Selector",
+        "description": "",
+        "priority": "",
+        "created": "2026-05-17 21:54",
+        "due": "",
+        "completed_at": null,
+        "collapsed": false,
+        "children": []
+      }
+    ],
+    "In Progress": [
+      {
         "id": "LOCAL-00008",
         "title": "SFX",
         "description": "",
@@ -31,18 +189,19 @@
             "due": "",
             "completed_at": null,
             "collapsed": false,
-            "children": []
-          },
-          {
-            "id": "LOCAL-00006",
-            "title": "goal explosion sfx",
-            "description": "",
-            "priority": "",
-            "created": "2026-05-13 20:24",
-            "due": "",
-            "completed_at": null,
-            "collapsed": false,
-            "children": []
+            "children": [
+              {
+                "id": "LOCAL-00006",
+                "title": "goal explosion sfx",
+                "description": "",
+                "priority": "",
+                "created": "2026-05-13 20:24",
+                "due": "",
+                "completed_at": null,
+                "collapsed": false,
+                "children": []
+              }
+            ]
           },
           {
             "id": "LOCAL-00007",
@@ -67,20 +226,8 @@
             "children": []
           }
         ]
-      },
-      {
-        "id": "LOCAL-00004",
-        "title": "bgm",
-        "description": "",
-        "priority": "",
-        "created": "2026-05-13 20:24",
-        "due": "",
-        "completed_at": null,
-        "collapsed": false,
-        "children": []
       }
     ],
-    "In Progress": [],
     "Blocked / External": [],
     "Done": [
       {
@@ -162,5 +309,5 @@
       }
     ]
   },
-  "next_id": 15
+  "next_id": 28
 }
