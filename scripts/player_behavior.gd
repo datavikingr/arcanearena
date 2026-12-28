@@ -12,6 +12,13 @@ var player_input_A: String # Called in input_handling(); Player input
 var player_input_X: String # Called in input_handling(); Player input
 var player_input_B: String # Called in input_handling(); Player input
 var player_input_Y: String # Called in input_handling(); Player input
+@export var is_ai: bool = false # AI-ness is orthogonal to color/team: true = computer-controlled wizard.
+enum AIBrainKind { REACTIVE, TEST_SWEEP, CHAOS } # Which brain drives an is_ai slot. M3: REACTIVE is the real opponent; TEST_SWEEP/CHAOS are M2 verification/spectacle tools.
+@export var ai_brain: AIBrainKind = AIBrainKind.REACTIVE
+@export var ai_personality: String = "" # ReactiveBrain only: "" = uniform roll; else exact name (Striker/Defender/Midfielder/Keeper/Killer/Sniper). Hidden in-game by design — console reveals on boot.
+@export var ai_reaction_interval: float = 0.25 # ReactiveBrain difficulty knob: seconds between re-plans (jittered ±25%)
+@export var ai_aim_noise: float = 0.15 # ReactiveBrain difficulty knob: radians of random aim rotation per shot
+var brain: PlayerBrain # Our input source: HumanBrain polls the InputMap; AI brains synthesize BrainIntents. Constructed in construct_brain(), freed with us.
 
 # Admin settings on Player
 @export var hp: int = 3 # Players spawn in with 3 HP, die after 3 hits.
@@ -229,6 +236,7 @@ func _ready() -> void: # Called when the node enters the scene tree for the firs
 	if has_method("player_setup"):
 		player_setup()
 	construct_player() # Calls construct_cold/hot_team, as required
+	construct_brain() # Wires our input source (M1: HumanBrain for everyone; AI brains from M2)
 	construct_animations() # builds sprite, animation data
 	#construct_melee()
 	current_state = State.IDLE # Initialize the state as idle
@@ -266,6 +274,27 @@ func construct_player() -> void: # Called by ready(); Dynanmic-player assignment
 			ui_sprite = orange_ui_sprite
 			ui_spike = orange_ui_spike
 			construct_hot_team(self)
+
+func construct_brain() -> void: # Called by _ready(); wires this wizard's input source. M3: is_ai slots get ReactiveBrain (personality-weighted) by default; TEST_SWEEP/CHAOS keep the M2 verification tools available. Humans keep HumanBrain.
+	if brain != null:
+		return
+	var new_brain: PlayerBrain
+	if is_ai:
+		match ai_brain:
+			AIBrainKind.TEST_SWEEP:
+				new_brain = TestDummyBrain.new()
+			AIBrainKind.CHAOS:
+				new_brain = DummyBrain.new()
+			_:
+				new_brain = ReactiveBrain.new()
+				new_brain.reaction_interval = ai_reaction_interval
+				new_brain.aim_noise = ai_aim_noise
+				new_brain.forced_personality = ai_personality
+	else:
+		new_brain = HumanBrain.new()
+	new_brain.player = self
+	add_child(new_brain)
+	brain = new_brain
 
 func construct_cold_team(object) -> void: # Called by construct_player(); continuing player assignments, but for team-relations.
 	object.add_to_group("ColdTeam") # for easier get_collisions() logic later
@@ -473,21 +502,25 @@ func _physics_process(delta: float) -> void: # Called every frame. We're gonna c
 	move_and_slide() # Execute the movement accumulated from velocity changes above
 	physics_collisions() # React to Physics, as per the movement and contact with other objects.
 
-func input_handling(_delta: float) -> void: # Called every frame, by _physics_process()
-	# Gathering input data
-	move_left_right = Input.get_axis(player_input_left, player_input_right) # D-pad & L-stick X axis
-	move_up_down = Input.get_axis(player_input_down, player_input_up) # D-pad & L-stick Y axis
-	input_up_hold = Input.is_action_pressed(player_input_up) # D-pad & L-stick Up button hold - for variable_gravity()
-	aim_left_right = Input.get_joy_axis(player_index, JOY_AXIS_RIGHT_X) # Right Joystick X
-	aim_up_down = Input.get_joy_axis(player_index, JOY_AXIS_RIGHT_Y) # Right Joystick Y
-	input_jump = Input.is_action_just_pressed(player_input_A) # A button pulse - for jumps
-	input_jump_hold = Input.is_action_pressed(player_input_A) # A button hold - for slides and meteors
-	input_jump_released = Input.is_action_just_released(player_input_A) # A button release - for variable jump height, resetting after meteor
-	input_attack = Input.is_action_just_pressed(player_input_X) # X Button
-	input_attack_hold = Input.is_action_pressed(player_input_X) # X Button hold - for cast ing catch-state (addressing pulse animations)
-	input_block = Input.is_action_just_pressed(player_input_B) # B button
-	input_block_hold = Input.is_action_pressed(player_input_B) # X Button hold - for cast ing catch-state (addressing pulse animations)
-	input_special = Input.is_action_pressed(player_input_Y) # Y button
+func input_handling(delta: float) -> void: # Called every frame, by _physics_process()
+	var intent: BrainIntent = brain.decide(delta) # THE SEAM: swap the input source, not the player. HumanBrain polls the InputMap; AI brains synthesize BrainIntents.
+	_apply_intent(intent)
+
+func _apply_intent(intent: BrainIntent) -> void: # Called by input_handling(); receives the typed contract. Member variables are the pipeline's vocabulary — everything downstream reads them exactly as before.
+	# Contract -> member variables
+	move_left_right = intent.move_left_right # D-pad & L-stick X axis
+	move_up_down = intent.move_up_down # D-pad & L-stick Y axis
+	input_up_hold = intent.up_hold # D-pad & L-stick Up button hold - for variable_gravity()
+	aim_left_right = intent.aim_left_right # Right Joystick X
+	aim_up_down = intent.aim_up_down # Right Joystick Y
+	input_jump = intent.jump_pressed # A button pulse - for jumps
+	input_jump_hold = intent.jump_held # A button hold - for slides and meteors
+	input_jump_released = intent.jump_released # A button release - for variable jump height, resetting after meteor
+	input_attack = intent.attack_pressed # X Button
+	input_block = intent.block_pressed # B button
+	input_special = intent.special_held # Y button
+	# NOTE: input_attack_hold / input_block_hold were gathered by the old input_handling() gather block
+	# but never consumed downstream (dead vars). BrainIntent deliberately omits them; they now stay false.
 
 	# This is to establish last facing direction, so when we stop facing left, we can auto-slide that direction instead of defaulting to slide right.
 	if move_left_right > 0:

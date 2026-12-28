@@ -32,7 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://cm5pish7xyrr8" path="res://scenes/hot_team_wins.tscn" id="29_7hvqx"]
 [ext_resource type="PackedScene" uid="uid://bstr88etfrqkc" path="res://scenes/cold_team_wins.tscn" id="30_hmr2h"]
 
-[node name="Arena" type="Node2D"]
+[node name="Arena2" type="Node2D"]
 script = ExtResource("1_hmr2h")
 
 [node name="BGs" type="Node2D" parent="."]
@@ -182,6 +182,8 @@ position = Vector2(160, 300)
 [node name="Player2" parent="." instance=ExtResource("15_d1dub")]
 unique_name_in_owner = true
 position = Vector2(480, 300)
+is_ai = true
+ai_personality = "Sniper"
 
 [node name="Spells" type="Node2D" parent="."]
 unique_name_in_owner = true
